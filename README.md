@@ -16,7 +16,7 @@ I built an Excel dashboard to help Filmax compare cinema sales by month, weekday
 | Average order value | $47.88 |
 | Average tickets per order | 3.01 |
 
-The dashboard displays month-over-month declines of 12% for revenue and 11% each for orders and tickets. The supplied screenshots do not identify the comparison months.
+The dashboard displays month-over-month declines of 12% for revenue and 11% each for orders and tickets.
 
 ## Findings and business recommendations
 
