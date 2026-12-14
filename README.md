@@ -2,9 +2,9 @@
 
 I built an Excel dashboard to help Filmax compare cinema sales by month, weekday, movie, showtime, ticket category and location. The July, August and September slicers let users explore the quarter. I designed light and dark versions of the dashboard.
 
-![Filmax Q3 sales dashboard in light mode](dashboard-light.webp)
+![Filmax Q3 sales dashboard in light mode](dashboard-light.png)
 
-[View the dark-mode dashboard](dashboard-dark.webp)
+![View the dark-mode dashboard](dashboard-dark.png)
 
 ## Q3 results
 
