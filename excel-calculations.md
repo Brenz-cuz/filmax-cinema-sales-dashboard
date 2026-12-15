@@ -14,7 +14,7 @@ To reproduce the calculations below, format the transaction data as an Excel tab
 | Ticket category revenue share | Add Sum of Total_Revenue to a ticket-category PivotTable and set **Show Values As → % of Grand Total** |
 | Month-over-month change | `=IF(OR(C2="",D2="",D2=0),"",C2/D2-1)`, where C2 is current month and D2 is prior month |
 
-For month, year and weekday keys, use `=MONTH([@Show_Date])`, `=YEAR([@Show_Date])` and `=WEEKDAY([@Show_Date],2)`. For a chronological month key that works across years, use `=DATE(YEAR([@Show_Date]),MONTH([@Show_Date]),1)`. Use the connected PivotTable results for filtered KPIs.
+I grouped screenings by month, year and weekday using the Show_Date field. The formulas below reproduce those groupings in Excel.  `=DATE(YEAR([@Show_Date]),MONTH([@Show_Date]),1)` and `=WEEKDAY([@Show_Date],2)`.
 
 | Period | Revenue | Orders | Tickets |
 | --- | ---: | ---: | ---: |
@@ -22,7 +22,7 @@ For month, year and weekday keys, use `=MONTH([@Show_Date])`, `=YEAR([@Show_Date
 | August 2025 | $34,915 | 720 | 2,169 |
 | September 2025 | $30,761 | 642 | 1,925 |
 | Q3 2025 | $95,765 | 2,000 | 6,026 |
-| September vs August | −11.90% | −10.83% | −11.25% |
+| September vs August | -11.90% | −10.83% | −11.25% |
 
 The dashboard rounds these declines to 12%, 11% and 11%. Q3 revenue divided by orders is $47.88, and Q3 tickets divided by orders is 3.01.
 
@@ -34,4 +34,3 @@ The dashboard rounds these declines to 12%, 11% and 11%. Q3 revenue divided by o
 | Morning | 296 | 903 | $14,202 |
 | Total | 2,000 | 6,026 | $95,765 |
 
-To make the visual match its existing numbers, label it **Orders by showtime**. To report attendance volume, use **Sum of Tickets_Sold**.
