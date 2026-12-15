@@ -2,9 +2,9 @@
 
 [Back to project overview](README.md)
 
-## Business brief
+## Business problem
 
-Filmax is a cinema chain operating in California, Florida, New York and Texas. Management wanted clearer answers about overall sales, the films and branches driving revenue, the ticket categories contributing most, and the screening periods and weekdays that could benefit from changes to pricing or scheduling.
+Filmax is a cinema chain operating in California, Florida, New York and Texas. I wanted the dashboard to answer three questions: what drove Q3 sales, when did customers book, and where could pricing or scheduling changes make a difference?
 
 I reviewed the transaction data, prepared time fields, summarised revenue and order volumes in PivotTables and built Excel dashboard views with month slicers. The [methodology](methodology.md) describes the workflow and the [calculations](excel-calculations.md) show how the results reconcile.
 
@@ -30,7 +30,7 @@ Regular led, with VIP the second-largest category by revenue. Test VIP upgrades 
 
 ### Movie performance
 
-| Film as recorded in the workbook | Revenue | Tickets |
+| Film | Revenue | Tickets |
 | --- | ---: | ---: |
 | Guardians of the Galaxy Vol. 4 | $17,581 | 1,082 |
 | Barbie | $13,461 | 816 |
