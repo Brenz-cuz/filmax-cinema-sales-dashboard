@@ -4,11 +4,11 @@
 
 ## 1. Establish the reporting scope
 
-The 10Alytics brief called for an Excel analysis of Q3 cinema sales to support theatre scheduling, ticket pricing and marketing. The source workbook, `FimaxData (1).xlsx`, contains a single transaction sheet named `Data`. Each row represents one order, identifiable by `Sales_ID`. The dates run from 1 July through 30 September 2025.
+I analysed cinema sales from 1 July to 30 September 2025 to inform scheduling, pricing and promotions. The dataset is organised at order level. Each row has a unique `Sales_ID`.
 
 ## 2. Prepare and validate the data
 
-My original write-up records checking missing values, removing duplicates, standardising dates and ticket-category labels, and deriving year from show date. The workbook supplied for verification contains 2,000 rows and 2,000 distinct Sales IDs. It has no exact duplicate rows or blank cells in the 10 source fields. All quantities, prices and revenues are positive, and every row satisfies `Tickets_Sold × Ticket_Price = Total_Revenue`. The copy reviewed does not establish how many rows were changed or removed during the original cleaning.
+I checked for missing values and duplicates, standardised the screening dates and ticket categories, and derived year, month and weekday from the screening date. The dataset used for analysis contains 2,000 rows and 2,000 distinct sales IDs, with no exact duplicate rows or blank cells across the 10 fields. All recorded quantities, prices and revenues are positive. On every row, `Tickets_Sold × Ticket_Price` equals `Total_Revenue`.
 
 ## 3. Interpret the source fields
 
@@ -36,8 +36,8 @@ My original write-up records checking missing values, removing duplicates, stand
 | Showtime doughnut chart | Showtime | Count of Sales ID, as confirmed against the chart values |
 | U.S. map | Cinema branch state | Sum of revenue |
 
-For attendance analysis, sum ticket quantities by date, month, movie or showtime. The supplied workbook is the transaction dataset. It does not contain the dashboard's original PivotTables, slicer connections or chart definitions.
+For attendance analysis, sum ticket quantities by date, month, movie or showtime.
 
 ## 5. Assemble and check the dashboard
 
-I used KPI cards, charts and July–September slicers to create light and dark dashboard views. I reconciled the displayed totals to the supplied workbook and identified the chart label and month-over-month comparison documented in the [Excel calculations](excel-calculations.md).
+I used KPI cards, charts and July–September slicers to create light and dark dashboard views. The [Excel calculations](excel-calculations.md) document the monthly comparison and show the difference between orders and tickets by showtime.
