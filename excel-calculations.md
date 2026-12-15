@@ -2,7 +2,7 @@
 
 [Back to project overview](README.md)
 
-These example formulas use the exact field names from the source workbook and an illustrative Excel Table named `Sales`. The dashboard workbook was unavailable, so these show how to reproduce the results.
+To reproduce the calculations below, format the transaction data as an Excel table named `Sales`. The formulas use the dataset’s field names.
 
 | Metric | Excel calculation or PivotTable setup |
 | --- | --- |
@@ -26,7 +26,7 @@ For month, year and weekday keys, use `=MONTH([@Show_Date])`, `=YEAR([@Show_Date
 
 The dashboard rounds these declines to 12%, 11% and 11%. Q3 revenue divided by orders is $47.88, and Q3 tickets divided by orders is 3.01.
 
-| Showtime | Orders shown in dashboard | Tickets verified from source | Revenue |
+| Showtime | Orders shown in dashboard | Tickets sold | Revenue |
 | --- | ---: | ---: | ---: |
 | Evening | 978 | 2,954 | $48,122 |
 | Late Night | 373 | 1,117 | $17,370 |
