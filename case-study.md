@@ -4,7 +4,7 @@
 
 ## Business brief
 
-The 10Alytics brief describes Filmax as a cinema chain operating in California, Florida, New York and Texas. Management wanted clearer answers about overall sales, the films and branches driving revenue, the ticket categories contributing most, and the screening periods and weekdays that could benefit from changes to pricing or scheduling.
+Filmax is a cinema chain operating in California, Florida, New York and Texas. Management wanted clearer answers about overall sales, the films and branches driving revenue, the ticket categories contributing most, and the screening periods and weekdays that could benefit from changes to pricing or scheduling.
 
 I reviewed the transaction data, prepared time fields, summarised revenue and order volumes in PivotTables and built Excel dashboard views with month slicers. The [methodology](methodology.md) describes the workflow and the [calculations](excel-calculations.md) show how the results reconcile.
 
