@@ -2,23 +2,36 @@
 
 [Back to project overview](README.md)
 
-These examples document the KPI logic using an illustrative Excel table named `Sales`. The source workbook was unavailable to verify its exact formulas. The full-quarter examples assume one cleaned transaction per populated Sales ID.
+These example formulas use the exact field names from the source workbook and an illustrative Excel Table named `Sales`. The dashboard workbook was unavailable, so these show how to reproduce the results.
 
-| Metric | Example Excel calculation |
+| Metric | Excel calculation or PivotTable setup |
 | --- | --- |
-| Total revenue | `=SUM(Sales[Revenue])` |
-| Total orders | `=COUNTA(Sales[Sales ID])` |
-| Tickets sold | `=SUM(Sales[Tickets Sold])` |
-| Average order value | `=IF(B3=0,"",B2/B3)` |
-| Average tickets per order | `=IF(B3=0,"",B4/B3)` |
-| Month-over-month change | `=IF(OR(C2="",D2="",D2=0),"",C2/D2-1)` |
+| Revenue | `=SUM(Sales[Total_Revenue])` |
+| Orders | `=COUNT(Sales[Sales_ID])` for this source, where each ID is numeric and unique |
+| Tickets sold | `=SUM(Sales[Tickets_Sold])` |
+| Average order value | `=SUM(Sales[Total_Revenue])/COUNT(Sales[Sales_ID])` |
+| Average tickets per order | `=SUM(Sales[Tickets_Sold])/COUNT(Sales[Sales_ID])` |
+| Ticket category revenue share | Add Sum of Total_Revenue to a ticket-category PivotTable and set **Show Values As → % of Grand Total** |
+| Month-over-month change | `=IF(OR(C2="",D2="",D2=0),"",C2/D2-1)`, where C2 is current month and D2 is prior month |
 
-For the average formulas, place revenue in B2, orders in B3 and tickets sold in B4. For month-over-month change, C2 holds the current month's value and D2 holds the prior month's value for the same metric. Format the result as a percentage. Apply the same comparison to revenue, orders and tickets sold.
+For month, year and weekday keys, use `=MONTH([@Show_Date])`, `=YEAR([@Show_Date])` and `=WEEKDAY([@Show_Date],2)`. For a chronological month key that works across years, use `=DATE(YEAR([@Show_Date]),MONTH([@Show_Date]),1)`. Use the connected PivotTable results for filtered KPIs.
 
-For slicer-driven calculations, use values from connected PivotTables. Set the revenue field in the ticket-category PivotTable to **Show Values As → % of Grand Total** to express each category's share of selected revenue. Use **Count of Sales ID** for order counts and **Sum of Tickets Sold** for ticket counts. If the data can contain multiple rows per order, use a distinct count of the order identifier instead.
+| Period | Revenue | Orders | Tickets |
+| --- | ---: | ---: | ---: |
+| July 2025 | $30,089 | 638 | 1,932 |
+| August 2025 | $34,915 | 720 | 2,169 |
+| September 2025 | $30,761 | 642 | 1,925 |
+| Q3 2025 | $95,765 | 2,000 | 6,026 |
+| September vs August | −11.90% | −10.83% | −11.25% |
 
-## Reconcile the dashboard totals
+The dashboard rounds these declines to 12%, 11% and 11%. Q3 revenue divided by orders is $47.88, and Q3 tickets divided by orders is 3.01.
 
-- $95,765 ÷ 2,000 orders = $47.88 average order value, rounded to cents.
-- 6,026 tickets ÷ 2,000 orders = 3.01 tickets per order, rounded to two decimal places.
-- 978 + 373 + 353 + 296 = 2,000 showtime counts. The screenshots alone cannot confirm the chart's aggregation field.
+| Showtime | Orders shown in dashboard | Tickets verified from source | Revenue |
+| --- | ---: | ---: | ---: |
+| Evening | 978 | 2,954 | $48,122 |
+| Late Night | 373 | 1,117 | $17,370 |
+| Afternoon | 353 | 1,052 | $16,071 |
+| Morning | 296 | 903 | $14,202 |
+| Total | 2,000 | 6,026 | $95,765 |
+
+To make the visual match its existing numbers, label it **Orders by showtime**. To report attendance volume, use **Sum of Tickets_Sold**.

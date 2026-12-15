@@ -1,14 +1,12 @@
-# Filmax Cinemas | Q3 Sales Dashboard
+# Filmax Cinemas | Q3 2025 Cinema Sales Dashboard
 
-I built an Excel dashboard to help Filmax compare cinema sales by month, weekday, movie, showtime, ticket category and location. The July, August and September slicers let users explore the quarter. I designed light and dark versions of the dashboard.
+I built this Excel dashboard for a 10Alytics case study to help Filmax compare sales across films, ticket categories, screening times and four U.S. states. I used data-quality checks, PivotTables, charts and month slicers, then designed light and dark layouts.
 
 ![Filmax Q3 sales dashboard in light mode](filmax-light-dashboard.png)
 
-![View the dark-mode dashboard](filmax-dark-dashboard.png)
+[View the dark-mode dashboard](filmax-dark-dashboard.png)
 
-## Q3 results
-
-| Metric | Result |
+| Q3 2025 metric | Result |
 | --- | ---: |
 | Revenue | $95,765 |
 | Orders | 2,000 |
@@ -16,19 +14,12 @@ I built an Excel dashboard to help Filmax compare cinema sales by month, weekday
 | Average order value | $47.88 |
 | Average tickets per order | 3.01 |
 
-The dashboard displays month-over-month declines of 12% for revenue and 11% each for orders and tickets.
+September revenue fell **11.9%** from August, while orders fell **10.8%** and tickets fell **11.2%**. Saturday led weekday revenue and New York led state revenue. Evening was the highest-volume showtime for both orders and tickets. The screenshot's showtime chart shows orders despite its ticket label.
 
-## Findings and business recommendations
+## Project documentation
 
-- **Saturday led weekday revenue, followed by Sunday. Wednesday had the lowest revenue.** Test a midweek offer and compare the lift in tickets and revenue with the discount cost.
-- **Regular tickets generated 38% of revenue and VIP tickets generated 23%.** Regular tickets were the largest category. Test VIP upgrades and track incremental revenue and margin. Category shares are rounded individually.
-- **Guardians of the Galaxy Vol. 4 led movie revenue in the dataset, followed by Barbie and Mission Impossible 8.** Review tickets sold and seats available before assigning more screens to a film.
-- **Evening was the largest showtime group in the displayed breakdown.** The four showtime counts add to 2,000, matching the order KPI. Use ticket quantities or occupancy data to confirm attendance by showtime before changing staffing or screen allocation.
+- [Full case study](case-study.md) covers the business brief, results and recommendations.
+- [Methodology](methodology.md) documents the data checks, fields and dashboard build.
+- [Excel calculations](excel-calculations.md) defines the metrics and reconciles them to the supplied transaction workbook.
 
-## How I built it
-
-I cleaned and standardised cinema transaction records in Excel, derived reporting periods from show dates and used PivotTables to drive the KPI cards and visuals. The report also includes a U.S. revenue map.
-
-[Methodology](methodology.md) · [Excel calculations](excel-calculations.md)
-
-The repository contains the case study and screenshots. The source workbook and transaction dataset were unavailable.
+The source workbook was used for verification. The published dashboard previews are screenshots.
